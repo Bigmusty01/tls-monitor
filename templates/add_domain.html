@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="col-md-5 mx-auto mt-5">
+    <h3 class="text-center mb-3">Add Domain to Monitor</h3>
+    <form method="POST">
+        <div class="mb-3">
+            <label>Domain Name (e.g. example.com)</label>
+            <input type="text" name="domain" class="form-control" required>
+        </div>
+        <button class="btn btn-success w-100">Add and Scan</button>
+    </form>
+</div>
+{% endblock %}

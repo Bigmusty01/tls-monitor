@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | TLS/SSL Monitor{% endblock %}
+{% block content %}
+
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <h3 class="fw-bold mb-3">Dashboard</h3>
+    <p class="text-light">Manage your monitored domains and test your email alerts.</p>
+
+    <!-- Add Domain -->
+    <form action="{{ url_for('add_domain') }}" method="POST" class="row g-2 mb-3">
+      <div class="col-md-8">
+        <input type="text" name="domain" class="form-control" placeholder="Enter domain (e.g. example.com)" required>
+      </div>
+      <div class="col-md-4">
+        <button type="submit" class="btn btn-primary w-100 btn-rounded">➕ Add Domain</button>
+      </div>
+    </form>
+
+    <!-- Action Buttons -->
+    <div class="mb-3">
+      <a href="{{ url_for('send_test_email') }}" class="btn btn-secondary btn-rounded me-2">📧 Send Test Email</a>
+      <a href="{{ url_for('scan_all_domains') }}" class="btn btn-warning btn-rounded"
+         onclick="return confirm('Do you want to scan all your domains now?');">🔍 Scan All Domains Now</a>
+    </div>
+
+    <!-- Next Auto Scan -->
+    <div class="alert alert-info mt-3" role="alert">
+      ⏰ <strong>Next Automatic Scan:</strong> {{ next_scan_display }}
+    </div>
+
+    <!-- Domains Table -->
+    <div class="table-responsive mt-4">
+      <table class="table table-striped table-bordered align-middle text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Domain Name</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+            <th>Days Left</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if domains %}
+            {% for domain in domains %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ domain.name }}</td>
+                <td>{{ domain.expiry_date if domain.expiry_date else 'N/A' }}</td>
+                <td>
+                  {% if domain.status == 'VALID' %}
+                    <span class="badge bg-success">VALID</span>
+                  {% elif domain.status in ['EXPIRING', 'EXPIRING_SOON'] %}
+                    <span class="badge bg-warning text-dark">EXPIRING SOON</span>
+                  {% elif domain.status == 'EXPIRED' %}
+                    <span class="badge bg-danger">EXPIRED</span>
+                  {% elif domain.status == 'INVALID_CHAIN' %}
+                    <span class="badge bg-info text-dark">INVALID CHAIN</span>
+                  {% elif domain.status == 'MISCONFIGURED' %}
+                    <span class="badge bg-secondary">MISCONFIGURED</span>
+                  {% elif domain.status == 'UNREACHABLE' %}
+                    <span class="badge bg-dark">UNREACHABLE</span>
+                  {% else %}
+                    <span class="badge bg-light text-dark">UNKNOWN</span>
+                  {% endif %}
+                </td>
+                <td>{{ domain.days_left if domain.days_left is not none else 'N/A' }}</td>
+                <td>
+                  <form action="{{ url_for('remove_domain', domain_id=domain.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm"
+                            onclick="return confirm('Are you sure you want to remove this domain?');">Remove</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="6" class="text-muted">No domains added yet.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

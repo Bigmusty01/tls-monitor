@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Home | TLS/SSL Monitor{% endblock %}
+{% block content %}
+
+<div class="text-center my-5">
+  <h1 class="fw-bold text-uppercase mb-3">TLS/SSL Certificate Monitoring System</h1>
+  <p class="lead text-light mb-4">
+    Proactively manage and monitor your website certificates to prevent unexpected downtime and enhance web security.
+  </p>
+
+  <div class="d-flex justify-content-center mb-5">
+    <a href="{{ url_for('login') }}" class="btn btn-primary btn-rounded me-2">🔐 Login</a>
+    <a href="{{ url_for('register') }}" class="btn btn-warning btn-rounded">🧾 Register</a>
+  </div>
+
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card text-center h-100 p-3 shadow">
+          <h5 class="fw-bold">🔎 Automated Scanning</h5>
+          <p>Monitors your domains continuously to detect SSL/TLS certificate expiration and misconfiguration early.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-center h-100 p-3 shadow">
+          <h5 class="fw-bold">📧 Proactive Alerts</h5>
+          <p>Receive real-time email notifications when certificates approach expiration, preventing security incidents.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-center h-100 p-3 shadow">
+          <h5 class="fw-bold">👥 Multi-User System</h5>
+          <p>Each user can register, add domains, and receive personalized certificate expiry alerts independently.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

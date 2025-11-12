@@ -1,0 +1,15 @@
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero {
+  background: #0d6efd;  /* Bootstrap primary */
+}
+
+.features h4 {
+  margin-bottom: 0.75rem;
+}
+
+.cta-banner {
+  background: #343a40;  /* dark grey */
+}
