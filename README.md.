@@ -1,0 +1,71 @@
+
+# 🔐 TLS/SSL Certificate Monitoring System
+
+A Python-based web application designed to monitor HTTPS/TLS SSL certificates and support proactive security management.
+
+## 📌 Project Overview
+
+This project focuses on monitoring SSL/TLS certificates to help identify certificate-related security issues before they affect the availability and trustworthiness of secure websites.
+
+It was developed as a final-year academic project.
+
+## 🎯 Project Objectives
+
+- Monitor HTTPS/SSL certificate status.
+- Track certificate expiration dates.
+- Identify certificate issuing authorities.
+- Check certificate validity.
+- Help identify fake, invalid or untrusted certificates.
+- Provide a web-based monitoring dashboard.
+- Support proactive certificate security management.
+
+## ✨ Key Features
+
+- SSL/TLS certificate monitoring.
+- Certificate expiry tracking.
+- Certificate issuer information.
+- Certificate validity checks.
+- Dashboard for displaying certificate information.
+- Proactive security monitoring.
+
+## 🛠️ Technologies Used
+
+- Python
+- Bootstrap
+- HTML
+- HTTPS / SSL / TLS
+
+## ⚙️ How It Works
+
+The system monitors SSL/TLS certificates associated with HTTPS websites and provides information about their status, validity, issuing authority and expiration dates.
+
+The monitoring interface helps users understand certificate conditions and identify potential certificate-related problems.
+
+## 🎓 Academic Project
+
+**Project Title:** A TLS/SSL Certificate Monitoring System Using Proactive Security Management.
+
+**Project Status:** Completed and defended.
+
+## 📚 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Python-based security application development.
+- SSL/TLS certificate management.
+- HTTPS security concepts.
+- Certificate validity monitoring.
+- Web application development.
+- Proactive security management.
+
+## 👨‍💻 Author
+
+**Mustapha Abubakar Sadiq**
+
+GitHub: [@Bigmusty01](https://github.com/Bigmusty01)
+
+LinkedIn: [Mustapha Abubakar Sadiq](https://www.linkedin.com/in/mustapha-abubakar-sadiq-stmicdfa-b30514335)
+
+---
+
+*Developed as part of my cybersecurity academic journey.*
